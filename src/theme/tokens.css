@@ -1,0 +1,19 @@
+:root {
+  --bg: #fff6df;
+  --ink: #0b1220;
+  --white: #ffffff;
+  --primary: #087eaa;
+  --accent: #20c5d8;
+  --yellow: #ffd93d;
+  --pink: #ff7eb6;
+  --lime: #b6f23c;
+  --text: #0b1220;
+  --text-muted: #3d4a5f;
+  --panel: #ffffff;
+  --bw: 4px;
+  --shadow: 8px 8px 0 var(--ink);
+  --shadow-sm: 5px 5px 0 var(--ink);
+  --font-heading: 'Space Grotesk', 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+html, body { margin: 0; background: var(--ink); }

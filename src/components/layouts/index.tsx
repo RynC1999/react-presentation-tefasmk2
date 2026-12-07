@@ -1,0 +1,85 @@
+import type { Card, Comparison as Cmp, StackRow, TimelineItem } from '../../content/types';
+
+export const Timeline = ({ items }: { items: TimelineItem[] }) => (
+  <div className="timeline">
+    {items.map((t, i) => (
+      <div key={t.label} className={'tl-item fragment' + (t.label === 'Next' ? ' next' : '')} data-fragment-index={i}>
+        <div className="tl-label">{t.label}</div>
+        {t.desc && <div className="tl-desc">{t.desc}</div>}
+        {t.sub && <div className="tl-sub">{t.sub}</div>}
+        {t.img && <div className="tl-img"><img src={t.img} alt={t.desc ?? t.label} style={{ objectPosition: t.imgPos, objectFit: t.imgFit }} /></div>}
+      </div>
+    ))}
+  </div>
+);
+
+export const CardGrid = ({ cards, cols = 3 }: { cards: Card[]; cols?: 2 | 3 | 4 }) => (
+  <div className={`cards c${cols}`}>
+    {cards.map((c) => (
+      <div key={c.title} className="card fragment">
+        {c.logo && <img className="card-logo" src={c.logo} alt="" />}
+        {c.tag && <span className="tag">{c.tag}</span>}
+        <h3>{c.title}</h3>
+        {c.desc && <p>{c.desc}</p>}
+      </div>
+    ))}
+  </div>
+);
+
+export const FlowDiagram = ({ steps, compact, vertical }: { steps: { label: string; sub?: string }[]; compact?: boolean; vertical?: boolean }) => (
+  <div className={'flow' + (compact ? ' compact' : '') + (vertical ? ' vertical' : '')}>
+    {steps.map((s, i) => (
+      <div key={s.label} className="flow-unit fragment">
+        {i > 0 && <span className="flow-arrow">{vertical ? '↓' : '→'}</span>}
+        <div className="flow-step">{s.label}{s.sub && <small>{s.sub}</small>}</div>
+      </div>
+    ))}
+  </div>
+);
+
+export const Comparison = ({ data }: { data: Cmp }) => (
+  <div className="compare">
+    {(['left', 'right'] as const).map((k) => (
+      <div key={k} className={'cmp-col fragment ' + k}>
+        <h3>{data[k].title}</h3>
+        <ul className="bullets">{data[k].items.map((x) => <li key={x}>{x}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+);
+
+export const StackLayers = ({ rows }: { rows: StackRow[] }) => (
+  <div className="stack">
+    {rows.map((r) => (
+      <div key={r.category} className="stack-row fragment">
+        <span className="cat">{r.category}</span>
+        <span className="ex">
+          {r.icons?.map((ic) => <img key={ic} className="ex-icon" src={ic} alt="" />)}
+          {r.examples}
+        </span>
+        <span className="fn">{r.fn}</span>
+      </div>
+    ))}
+  </div>
+);
+
+export const Bullets = ({ items, fragment }: { items: string[]; fragment?: boolean }) => (
+  <ul className="bullets">
+    {items.map((x) => <li key={x} className={fragment ? 'fragment' : undefined}>{x}</li>)}
+  </ul>
+);
+
+export const NeuralBg = () => (
+  <svg className="net" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    {Array.from({ length: 28 }).map((_, i) => {
+      const x = (i * 197) % 780 + 10, y = (i * 313) % 780 + 10;
+      const x2 = ((i + 5) * 197) % 780 + 10, y2 = ((i + 5) * 313) % 780 + 10;
+      return (
+        <g key={i}>
+          <line x1={x} y1={y} x2={x2} y2={y2} stroke="#0B1220" strokeWidth="3" />
+          <circle cx={x} cy={y} r={i % 4 === 0 ? 7 : 4} fill={['#20C5D8','#FFD93D','#FF7EB6'][i % 3]} stroke="#0B1220" strokeWidth="3" />
+        </g>
+      );
+    })}
+  </svg>
+);
