@@ -5,22 +5,26 @@ export const Timeline = ({ items }: { items: TimelineItem[] }) => (
     {items.map((t, i) => (
       <div key={t.label} className={'tl-item fragment' + (t.label === 'Next' ? ' next' : '')} data-fragment-index={i}>
         <div className="tl-label">{t.label}</div>
+        {t.code && <div className="tl-img tl-code"><pre>{t.code}</pre></div>}
+        {t.img && <div className="tl-img"><img src={t.img} alt={t.desc ?? t.label} style={{ objectPosition: t.imgPos, objectFit: t.imgFit }} /></div>}
         {t.desc && <div className="tl-desc">{t.desc}</div>}
         {t.sub && <div className="tl-sub">{t.sub}</div>}
-        {t.img && <div className="tl-img"><img src={t.img} alt={t.desc ?? t.label} style={{ objectPosition: t.imgPos, objectFit: t.imgFit }} /></div>}
       </div>
     ))}
   </div>
 );
 
-export const CardGrid = ({ cards, cols = 3 }: { cards: Card[]; cols?: 2 | 3 | 4 }) => (
-  <div className={`cards c${cols}`}>
+export const CardGrid = ({ cards, cols = 3, boxed, compact, still }: { cards: Card[]; cols?: 2 | 3 | 4 | 5; boxed?: boolean; compact?: boolean; still?: boolean }) => (
+  <div className={`cards c${cols}` + (boxed ? ' boxed' : '') + (compact ? ' compact' : '')}>
     {cards.map((c) => (
-      <div key={c.title} className="card fragment">
-        {c.logo && <img className="card-logo" src={c.logo} alt="" />}
+      <div key={c.title} className={'card' + (still ? '' : ' fragment')}>
+        {c.logo && (boxed
+          ? <div className="logo-box"><img src={c.logo} alt={c.title} /></div>
+          : <img className="card-logo" src={c.logo} alt="" />)}
         {c.tag && <span className="tag">{c.tag}</span>}
         <h3>{c.title}</h3>
         {c.desc && <p>{c.desc}</p>}
+        {c.items && <ul className="card-list">{c.items.map((x) => <li key={x}>{x}</li>)}</ul>}
       </div>
     ))}
   </div>
@@ -48,8 +52,8 @@ export const Comparison = ({ data }: { data: Cmp }) => (
   </div>
 );
 
-export const StackLayers = ({ rows }: { rows: StackRow[] }) => (
-  <div className="stack">
+export const StackLayers = ({ rows, compact }: { rows: StackRow[]; compact?: boolean }) => (
+  <div className={'stack' + (compact ? ' compact' : '')}>
     {rows.map((r) => (
       <div key={r.category} className="stack-row fragment">
         <span className="cat">{r.category}</span>
@@ -60,6 +64,12 @@ export const StackLayers = ({ rows }: { rows: StackRow[] }) => (
         <span className="fn">{r.fn}</span>
       </div>
     ))}
+  </div>
+);
+
+export const NoteBoxes = ({ boxes }: { boxes: { label: string; text: string }[] }) => (
+  <div className="note-row">
+    {boxes.map((b) => <div key={b.label} className="note-box"><b>{b.label}</b>{b.text}</div>)}
   </div>
 );
 

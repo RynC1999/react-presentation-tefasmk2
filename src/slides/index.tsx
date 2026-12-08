@@ -3,7 +3,7 @@ import { slides } from '../content/slides';
 import { prompts } from '../content/prompts';
 import { speaker } from '../content/speaker';
 import { sectionLabels, type Slide } from '../content/types';
-import { Bullets, CardGrid, Comparison, FlowDiagram, StackLayers, Timeline } from '../components/layouts';
+import { Bullets, CardGrid, NoteBoxes, Comparison, FlowDiagram, StackLayers, Timeline } from '../components/layouts';
 import { DemoBadge, InteractiveBadge, PromptBox, RichText } from '../components/ui';
 
 const Message = ({ s, idx, still }: { s: Slide; idx?: number; still?: boolean }) =>
@@ -34,7 +34,16 @@ const Title = ({ s, sm }: { s: Slide; sm?: boolean }) => (
 function Body({ s }: { s: Slide }): ReactNode {
   switch (s.type) {
     case 'timeline':
-      return <><Title s={s} sm /><div className="body"><Timeline items={s.timeline!} /></div><Message s={s} idx={s.timeline!.length} /></>;
+      return (
+        <>
+          <Title s={s} sm />
+          <div className={'body' + (s.compact ? ' compact' : '')}>
+            <Timeline items={s.timeline!} />
+            {s.concept && <div className="note-box fragment" data-fragment-index={s.timeline!.length}><b>Konsep dasar AI</b>{s.concept}</div>}
+          </div>
+          <Message s={s} idx={s.timeline!.length + 1} />
+        </>
+      );
     case 'questions':
       return (
         <>
@@ -58,12 +67,12 @@ function Body({ s }: { s: Slide }): ReactNode {
         </>
       );
     case 'cards':
-      return <><Title s={s} sm /><CardGrid cards={s.cards!} cols={s.cols} /><Ask s={s} /><Message s={s} /></>;
+      return <><Title s={s} sm /><CardGrid cards={s.cards!} cols={s.cols} boxed={s.logoBox} compact={s.compact} still={s.still} />{s.flow && <FlowDiagram steps={s.flow} compact />}{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}<Ask s={s} /><Message s={s} /></>;
     case 'comparison':
       return (
         <>
           <Title s={s} sm />
-          <div className="body"><Comparison data={s.comparison!} />{s.flow && <FlowDiagram steps={s.flow} compact />}</div>
+          <div className={'body' + (s.compact ? ' compact' : '')}><Comparison data={s.comparison!} />{s.flow && <FlowDiagram steps={s.flow} compact />}{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}</div>
           <Ask s={s} /><Message s={s} />
         </>
       );
@@ -72,7 +81,7 @@ function Body({ s }: { s: Slide }): ReactNode {
         <>
           <Title s={s} sm />
           <FlowDiagram steps={s.flow!} />
-          <div className="body"><CardGrid cards={s.points!.map((p) => ({ title: p }))} cols={3} /></div>
+          <div className="body"><CardGrid cards={s.points!.map((p) => ({ title: p }))} cols={3} compact />{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}</div>
           <Message s={s} />
         </>
       );
@@ -80,15 +89,16 @@ function Body({ s }: { s: Slide }): ReactNode {
       return (
         <>
           <Title s={s} sm />
-          <div className="body">
-            <FlowDiagram steps={s.flow!} />
-            {s.cards && <CardGrid cards={s.cards} cols={3} />}
+          <div className={'body' + (s.compact ? ' compact' : '')}>
+            <FlowDiagram steps={s.flow!} compact={s.compact} />
+            {s.cards && <CardGrid cards={s.cards} cols={s.cols ?? 3} compact={s.compact} />}
+            {s.boxes && <NoteBoxes boxes={s.boxes} />}
           </div>
           <Message s={s} />
         </>
       );
     case 'stack':
-      return <><Title s={s} sm /><StackLayers rows={s.stack!} /><Message s={s} /></>;
+      return <><Title s={s} sm /><StackLayers rows={s.stack!} compact={s.compact} />{s.boxes && <NoteBoxes boxes={s.boxes} />}<Message s={s} /></>;
     case 'demo':
       return (
         <>
@@ -100,7 +110,7 @@ function Body({ s }: { s: Slide }): ReactNode {
             </div>
             <div className="col">
               <div className="result-box">{s.resultImg ? <img src={s.resultImg} alt="" /> : s.resultHint}</div>
-              <ol className="steps">{s.steps!.map((x) => <li key={x}>{x}</li>)}</ol>
+              <ol className="steps">{s.steps!.map((x) => <li key={x} className="fragment">{x}</li>)}</ol>
             </div>
           </div>
           <Message s={s} still />
@@ -125,8 +135,9 @@ function Body({ s }: { s: Slide }): ReactNode {
           </h2>
           <Bullets items={s.points!} fragment />
           <Ask s={s} />
-          <div className="statement fragment">“{s.statement}”</div>
+          <div className="statement fragment">&ldquo;{s.statement}&rdquo;</div>
           <div className="thanks fragment">{s.closingLine}</div>
+          {s.finale && <div className="statement fragment">{s.finale}</div>}
         </div>
       );
     default:
@@ -137,10 +148,20 @@ function Body({ s }: { s: Slide }): ReactNode {
 function Cover({ s }: { s: Slide }) {
   return (
     <div className="slide-frame cover">
-      
-      <h1 className="slide-title"><span>{s.title}</span></h1>
-      <div className="subtitle">{s.subtitle}</div>
+      <div className="cover-head">
+        <h1 className="slide-title"><span>{s.title}</span></h1>
+        <div className="subtitle">{s.subtitle}</div>
+      </div>
       <div className="info">{s.info}</div>
+    </div>
+  );
+}
+
+function Divider({ s }: { s: Slide }) {
+  return (
+    <div className="slide-frame divider">
+      <span className="div-label">{s.label}</span>
+      <h2 className="div-title"><span>{s.title}</span></h2>
     </div>
   );
 }
@@ -204,7 +225,7 @@ export function renderSlides() {
     const notes = s.id === '01b' ? speaker.notes : s.notes;
     return (
       <section key={s.id} data-id={s.id}>
-        {s.type === 'cover' ? <Cover s={s} /> : s.type === 'speaker' ? <Speaker /> : (
+        {s.type === 'cover' ? <Cover s={s} /> : s.type === 'divider' ? <Divider s={s} /> : s.type === 'speaker' ? <Speaker /> : (
           <div className="slide-frame"><Top s={s} /><Body s={s} /></div>
         )}
         <Chrome n={i + 1} total={slides.length} />

@@ -33,8 +33,8 @@ export const speaker = {
     { cat: 'Database', items: [{ name: 'MySQL', src: mysql }, { name: 'MongoDB', src: mongodb }] },
     { cat: 'Vector Database', items: [{ name: 'Pinecone', src: pinecone }, { name: 'Qdrant', src: qdrant }] },
     { cat: 'Cache', items: [{ name: 'Redis', src: redis }] },
-    { cat: 'AI Agent', items: [{ name: 'Hermes', src: hermes }, { name: 'Claude', src: claude }, { name: 'Gemini', src: gemini }, { name: 'GPT', src: gpt }] },
     { cat: 'DevOps', items: [{ name: 'Docker', src: docker }] },
+    { cat: 'AI Agent', items: [{ name: 'Hermes', src: hermes }, { name: 'Claude', src: claude }, { name: 'Gemini', src: gemini }, { name: 'GPT', src: gpt }] },
   ],
   contacts: [
     { icon: 'web', value: 'ryanchristiann.com' },

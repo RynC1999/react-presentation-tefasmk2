@@ -1,4 +1,4 @@
-export const prompts = {
+﻿export const prompts = {
   teaching: `Bertindaklah sebagai instructional designer untuk SMK.
 
 Buatkan rancangan materi pembelajaran 90 menit untuk siswa SMK tentang dasar-dasar keamanan digital.
@@ -11,5 +11,13 @@ Sertakan:
 5. Lima soal evaluasi beserta jawabannya.
 
 Gunakan bahasa Indonesia yang mudah dipahami siswa SMK.`,
-  dashboard: `Buatkan dashboard sederhana untuk sistem Teaching Factory SMK dengan tampilan modern. Tampilkan statistik jumlah produk, pesanan, pendapatan, dan daftar pesanan terbaru. Gunakan data dummy dan desain responsive.`,
+  dashboard: `Buatkan dashboard sederhana untuk sistem Teaching Factory SMK dengan tampilan modern.
+
+Tampilkan:
+- Statistik jumlah produk.
+- Jumlah pesanan.
+- Pendapatan.
+- Daftar pesanan terbaru.
+
+Gunakan data dummy dan desain responsive.`,
 };
