@@ -30,10 +30,10 @@ export const CardGrid = ({ cards, cols = 3, boxed, compact, still }: { cards: Ca
   </div>
 );
 
-export const FlowDiagram = ({ steps, compact, vertical }: { steps: { label: string; sub?: string }[]; compact?: boolean; vertical?: boolean }) => (
-  <div className={'flow' + (compact ? ' compact' : '') + (vertical ? ' vertical' : '')}>
+export const FlowDiagram = ({ steps, compact, vertical, group }: { steps: { label: string; sub?: string }[]; compact?: boolean; vertical?: boolean; group?: boolean }) => (
+  <div className={'flow' + (compact ? ' compact' : '') + (vertical ? ' vertical' : '') + (group ? ' fragment' : '')}>
     {steps.map((s, i) => (
-      <div key={s.label} className="flow-unit fragment">
+      <div key={s.label} className={'flow-unit' + (group ? '' : ' fragment')}>
         {i > 0 && <span className="flow-arrow">{vertical ? '↓' : '→'}</span>}
         <div className="flow-step">{s.label}{s.sub && <small>{s.sub}</small>}</div>
       </div>

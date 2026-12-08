@@ -72,7 +72,7 @@ function Body({ s }: { s: Slide }): ReactNode {
       return (
         <>
           <Title s={s} sm />
-          <div className={'body' + (s.compact ? ' compact' : '')}><Comparison data={s.comparison!} />{s.flow && <FlowDiagram steps={s.flow} compact />}{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}</div>
+          <div className={'body' + (s.compact ? ' compact' : '')}><Comparison data={s.comparison!} />{s.flow && <FlowDiagram steps={s.flow} compact group={s.flowGroup} />}{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}</div>
           <Ask s={s} /><Message s={s} />
         </>
       );

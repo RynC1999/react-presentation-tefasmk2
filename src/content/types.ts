@@ -25,6 +25,7 @@ export type Slide = {
   cols?: 2 | 3 | 4 | 5;
   logoBox?: boolean;
   still?: boolean;
+  flowGroup?: boolean;
   label?: string;
   compact?: boolean;
   concept?: string;

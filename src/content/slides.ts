@@ -95,7 +95,7 @@ export const slides: Slide[] = [
     notes: 'Berikan contoh singkat tiap kemampuan. Hindari terlalu lama membahas daftar merek atau aplikasi.',
   },
   {
-    id: '08', section: 'part1', type: 'comparison', compact: true, title: 'From AI Assistant to AI Agent',
+    id: '08', section: 'part1', type: 'comparison', compact: true, flowGroup: true, title: 'From AI Assistant to AI Agent',
     comparison: {
       left: { title: 'AI Assistant', items: ['Menjawab pertanyaan', 'Menunggu instruksi', 'Memberikan saran', 'Membantu menyelesaikan pekerjaan'] },
       right: { title: 'AI Agent', items: ['Menerima tujuan', 'Merencanakan langkah', 'Menggunakan tools dan layanan', 'Menjalankan rangkaian tugas', 'Mengembalikan hasil untuk ditinjau'] },
