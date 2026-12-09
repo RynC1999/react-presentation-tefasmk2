@@ -14,10 +14,10 @@ export const Timeline = ({ items }: { items: TimelineItem[] }) => (
   </div>
 );
 
-export const CardGrid = ({ cards, cols = 3, boxed, compact, still }: { cards: Card[]; cols?: 2 | 3 | 4 | 5; boxed?: boolean; compact?: boolean; still?: boolean }) => (
-  <div className={`cards c${cols}` + (boxed ? ' boxed' : '') + (compact ? ' compact' : '')}>
+export const CardGrid = ({ cards, cols = 3, boxed, compact, still, group }: { cards: Card[]; cols?: 2 | 3 | 4 | 5; boxed?: boolean; compact?: boolean; still?: boolean; group?: boolean }) => (
+  <div className={`cards c${cols}` + (boxed ? ' boxed' : '') + (compact ? ' compact' : '') + (group ? ' fragment' : '')}>
     {cards.map((c) => (
-      <div key={c.title} className={'card' + (still ? '' : ' fragment')}>
+      <div key={c.title} className={'card' + (still || group ? '' : ' fragment')}>
         {c.logo && (boxed
           ? <div className="logo-box"><img src={c.logo} alt={c.title} /></div>
           : <img className="card-logo" src={c.logo} alt="" />)}
@@ -58,8 +58,8 @@ export const StackLayers = ({ rows, compact }: { rows: StackRow[]; compact?: boo
       <div key={r.category} className="stack-row fragment">
         <span className="cat">{r.category}</span>
         <span className="ex">
-          {r.icons?.map((ic) => <img key={ic} className="ex-icon" src={ic} alt="" />)}
-          {r.examples}
+          {r.icons && <span className="ex-icons">{r.icons.map((ic) => <img key={ic} className="ex-icon" src={ic} alt="" />)}</span>}
+          <span className="ex-text">{r.examples}</span>
         </span>
         <span className="fn">{r.fn}</span>
       </div>
@@ -67,8 +67,8 @@ export const StackLayers = ({ rows, compact }: { rows: StackRow[]; compact?: boo
   </div>
 );
 
-export const NoteBoxes = ({ boxes }: { boxes: { label: string; text: string }[] }) => (
-  <div className="note-row">
+export const NoteBoxes = ({ boxes, group }: { boxes: { label: string; text: string }[]; group?: boolean }) => (
+  <div className={'note-row' + (group ? ' fragment' : '')}>
     {boxes.map((b) => <div key={b.label} className="note-box"><b>{b.label}</b>{b.text}</div>)}
   </div>
 );

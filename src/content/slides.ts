@@ -8,7 +8,6 @@ import ai2 from '../assets/eras/ai2.png';
 import ai3 from '../assets/eras/ai3.png';
 import ai4 from '../assets/eras/ai4.jpg';
 import ai5 from '../assets/eras/ai5.jpg';
-import dash from '../assets/eras/dash.jpg';
 import n8n from '../assets/logos/n8n.svg';
 import react from '../assets/logos/react.svg';
 import next from '../assets/logos/nextjs-icon.svg';
@@ -28,6 +27,33 @@ import waviro from '../assets/logos/waviro.svg';
 import smsviro from '../assets/logos/smsviro.svg';
 import kanal from '../assets/logos/kanal.png';
 import brosispku from '../assets/logos/brosispku.svg';
+import vue from '../assets/logos/vue.svg';
+import svelte from '../assets/logos/svelte.svg';
+import astro from '../assets/logos/astro.svg';
+import python from '../assets/logos/python.svg';
+import go from '../assets/logos/go.svg';
+import rust from '../assets/logos/rust.svg';
+import java from '../assets/logos/java.svg';
+import csharp from '../assets/logos/csharp.svg';
+import elastic from '../assets/logos/elastic.svg';
+import clickhouse from '../assets/logos/clickhouse.svg';
+import qdrant from '../assets/logos/qdrant-icon.svg';
+import kubernetes from '../assets/logos/kubernetes.svg';
+import aws from '../assets/logos/aws.svg';
+import azure from '../assets/logos/azure.svg';
+import gcp from '../assets/logos/gcp.svg';
+import cloudflare from '../assets/logos/cloudflare.svg';
+import terraform from '../assets/logos/terraform.svg';
+import githubactions from '../assets/logos/githubactions.svg';
+import kafka from '../assets/logos/kafka.svg';
+import rabbitmq from '../assets/logos/rabbitmq.svg';
+import temporal from '../assets/logos/temporal.svg';
+import cursor from '../assets/logos/cursor.svg';
+import copilot from '../assets/logos/copilot.svg';
+import mcp from '../assets/logos/mcp.svg';
+import claude from '../assets/logos/claude-icon.svg';
+import openai from '../assets/logos/openai-icon.svg';
+import gemini from '../assets/logos/google-gemini.svg';
 
 export const slides: Slide[] = [
   {
@@ -109,7 +135,7 @@ export const slides: Slide[] = [
     notes: 'Transisi ke Part 2.',
   },
   {
-    id: '09', section: 'part2', type: 'cards', title: 'AI is Transforming Industries', flags: ['interactive'], cols: 4, compact: true,
+    id: '09', section: 'part2', type: 'cards', title: 'AI is Transforming Industries', cols: 4, compact: true,
     subtitle: 'AI mengubah workflow, bukan hanya menambahkan aplikasi baru.',
     cards: [
       { title: 'Education', items: ['Menyusun draft materi dan modul', 'Membuat soal berdasarkan tingkat kesulitan', 'Membantu personalisasi materi', 'Meringkas hasil evaluasi'] },
@@ -117,9 +143,8 @@ export const slides: Slide[] = [
       { title: 'Manufacturing', items: ['Predictive maintenance', 'Computer vision untuk quality control', 'Analisis proses produksi', 'Otomasi dan dukungan robotika'] },
       { title: 'Business & Administration', items: ['Pengolahan dokumen', 'Ringkasan rapat dan laporan', 'Analisis data', 'Customer service dan workflow automation'] },
     ],
-    ask: 'Dalam pekerjaan Bapak/Ibu, aktivitas rutin apa yang paling banyak menyita waktu dan berpotensi dibantu teknologi?',
     message: 'AI dapat membantu mempercepat proses, tetapi **manusia tetap menentukan tujuan, memeriksa hasil, dan bertanggung jawab** atas keputusan.',
-    notes: 'Tanyakan ke audiens, catat 2–3 jawaban. Gunakan jawaban sebagai jembatan ke slide berikutnya.',
+    notes: 'AI mengubah workflow di berbagai bidang. Tekankan bahwa manusia tetap menentukan tujuan dan bertanggung jawab atas keputusan.',
   },
   {
     id: '10', section: 'part2', type: 'flowlist', title: 'AI in Education: Empowering Teachers',
@@ -145,19 +170,7 @@ export const slides: Slide[] = [
     notes: 'Tekankan perubahan peran developer: dari menulis semua kode menjadi mengarahkan dan mengevaluasi.',
   },
   {
-    id: '12', section: 'part2', type: 'demo', title: 'LIVE DEMO: From Prompt to Teaching Material', flags: ['demo'],
-    subtitle: 'ChatGPT / Gemini · ±5 menit',
-    promptKey: 'teaching',
-    steps: [
-      'Masukkan prompt', 'Tampilkan rancangan materi', 'Minta soal evaluasi',
-      'Minta AI menyederhanakan satu bagian', 'Tunjukkan bahwa hasil dapat diperbaiki melalui percakapan',
-    ],
-    resultHint: 'Tampilkan hasil ChatGPT / Gemini di sini (siapkan screenshot cadangan)',
-    message: 'Hasil yang baik dimulai dari **konteks, tujuan, dan instruksi yang jelas**. Output AI tetap perlu ditinjau manusia.',
-    notes: 'Siapkan screenshot atau rekaman cadangan. Gunakan data dummy.',
-  },
-  {
-    id: '13', section: 'part2', type: 'cards', title: 'AI in Teaching Factory', flags: ['interactive'], cols: 3, compact: true,
+    id: '13', section: 'part2', type: 'cards', title: 'AI in Teaching Factory', cols: 3, compact: true, cardGroup: true, flowGroup: true,
     cards: [
       { title: 'Desain & Prototyping Produk' }, { title: 'Analisis Kualitas Produk' }, { title: 'Predictive Maintenance' },
       { title: 'Otomasi Produksi' }, { title: 'Customer Service berbasis AI' }, { title: 'Aplikasi Pendukung Operasional' },
@@ -166,15 +179,14 @@ export const slides: Slide[] = [
       { label: 'Formulir pesanan masuk' }, { label: 'Data diproses' }, { label: 'AI membuat ringkasan' },
       { label: 'Petugas meninjau' }, { label: 'Laporan & notifikasi' },
     ],
-    ask: 'Di bidang keahlian sekolah ini, pekerjaan apa yang paling mungkin dibantu AI atau automation?',
     message: 'AI bukan hanya untuk jurusan IT. **Penerapannya lintas bidang** dan harus dikaitkan dengan kebutuhan industri.',
-    notes: 'Ajak guru dari berbagai jurusan menjawab. Hubungkan ke kebutuhan industri. Contoh workflow: formulir pesanan masuk sampai laporan dan notifikasi.',
+    notes: 'Hubungkan ke kebutuhan industri. Contoh workflow: formulir pesanan masuk sampai laporan dan notifikasi.',
   },  {
     id: '13a', section: 'part3', type: 'divider', title: 'THE MODERN TECH STACK', label: 'PART 3',
     notes: 'Transisi ke Part 3.',
   },
   {
-    id: '14', section: 'part3', type: 'flow', compact: true, title: 'Behind Every Modern Application',
+    id: '14', section: 'part3', type: 'flow', compact: true, title: 'Behind Every Modern Application', flowGroup: true, cardGroup: true, boxGroup: true,
     cards: [
       { title: 'Frontend', desc: 'Tampilan dan interaksi pengguna.' },
       { title: 'Backend', desc: 'Logika, proses, dan aturan bisnis.' },
@@ -192,37 +204,53 @@ export const slides: Slide[] = [
     notes: 'Gunakan analogi restoran: pelayan, dapur, gudang, jalur pemasok, dan bangunan.',
   },
   {
-    id: '15', section: 'part3', type: 'stack', compact: true, title: 'Modern Technology Stack',
-    subtitle: 'Peta ekosistem teknologi modern, bukan pembahasan mendalam tiap teknologi.',
+    id: '15', section: 'part3', type: 'stack', compact: true, title: 'The Modern Technology Stack',
+    subtitle: 'A look at the technologies powering today\'s digital products.',
     stack: [
-      { category: 'Frontend', examples: 'React, Next.js, Vue, Svelte', icons: [react, next], fn: 'Membangun tampilan aplikasi' },
-      { category: 'Language', examples: 'JavaScript, TypeScript, Python, Go, Rust', icons: [js, ts], fn: 'Menulis logika dan membangun software' },
-      { category: 'Backend', examples: 'Node.js, Express, Go, Rust, Laravel, Java', icons: [node, express, laravel], fn: 'API, proses, dan aturan bisnis' },
-      { category: 'Database', examples: 'PostgreSQL, MySQL, MongoDB', icons: [postgres, mysql, mongodb], fn: 'Menyimpan dan mengelola data' },
-      { category: 'Cache & Messaging', examples: 'Redis, Kafka', icons: [redis], fn: 'Mempercepat akses dan komunikasi proses' },
-      { category: 'AI Infrastructure', examples: 'LLM, RAG, Vector Database, AI Agents', fn: 'Integrasi kemampuan AI' },
-      { category: 'Infrastructure', examples: 'Docker, Kubernetes, Cloud', icons: [docker], fn: 'Menjalankan dan mengelola aplikasi' },
-      { category: 'Automation', examples: 'n8n, workflow tools', icons: [n8n], fn: 'Mengotomatisasi proses berulang' },
+      { category: 'Frontend', examples: 'React, Next.js, Vue.js, Svelte, Astro', icons: [react, next, vue, svelte, astro], fn: 'Tampilan dan interaksi pengguna' },
+      { category: 'Backend & Languages', examples: 'Node.js/TS, Python, Go, Rust, Java/C#, PHP/Laravel', icons: [node, ts, python, go, rust, java, csharp, laravel], fn: 'Logika bisnis, API, autentikasi, proses server' },
+      { category: 'Database & Data', examples: 'PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, Qdrant/pgvector, ClickHouse', icons: [postgres, mysql, mongodb, redis, elastic, qdrant, clickhouse], fn: 'Menyimpan, mencari, dan menganalisis data' },
+      { category: 'AI Infrastructure', examples: 'LLM, RAG, AI Agents, Vector DB, Local LLM, AI API, MCP', icons: [openai, gemini, claude, qdrant, mcp], fn: 'Mengintegrasikan AI ke aplikasi secara aman' },
+      { category: 'Infrastructure & DevOps', examples: 'Docker, Kubernetes, AWS/Azure/GCP, Cloudflare, Terraform, CI/CD', icons: [docker, kubernetes, aws, azure, gcp, cloudflare, terraform, githubactions], fn: 'Menjalankan, mengelola, dan men-deploy aplikasi' },
+      { category: 'Automation & Integration', examples: 'n8n, Kafka, RabbitMQ, Temporal, API Integration', icons: [n8n, kafka, rabbitmq, temporal], fn: 'Workflow, event streaming, dan integrasi' },
+      { category: 'AI-Assisted Dev', examples: 'GitHub Copilot, Cursor, Claude Code, Antigravity, Codex', icons: [copilot, cursor, claude, gemini, openai], fn: 'Membantu memahami codebase, mengubah kode, testing' },
     ],
-    boxes: [
-      { label: 'Sorotan Go', text: 'Banyak digunakan untuk backend services, API, concurrency, microservices, dan cloud infrastructure.' },
-      { label: 'Sorotan Rust', text: 'Menonjol dalam performa dan memory safety; untuk systems programming dan software yang butuh kontrol resource.' },
-    ],
-    message: 'Tidak ada satu stack yang terbaik untuk semua kebutuhan. Pilih berdasarkan **masalah, kebutuhan produk, performa, keamanan, dan kemampuan tim**.',
-    notes: 'Jangan membandingkan bahasa sebagai kompetisi. Jelaskan bahwa teknologi memiliki konteks penggunaan masing-masing. Hindari menyebut suatu teknologi sebagai pengganti universal teknologi lain.',
+    message: 'Aplikasi modern dibangun dari **ekosistem teknologi**, bukan satu bahasa. Tren bukan berarti harus dipakai semua; pilih berdasarkan **kebutuhan produk, performa, keamanan, biaya, dan kemampuan tim**.',
+    notes: 'Jangan membacakan seluruh daftar; satu contoh sederhana per kategori. Go dan Rust menarik diperhatikan (Go: sederhana, kuat untuk backend, concurrency, cloud; Rust: performa dan memory safety) tetapi bukan pengganti universal dan bukan keharusan bagi semua developer. Relational database tetap fondasi aplikasi bisnis; vector search relevan untuk RAG. Docker membuat lingkungan konsisten, Kubernetes tidak wajib untuk semua aplikasi. AI bukan hanya model yang makin pintar, tetapi integrasi yang aman dan berguna. Developer tetap bertanggung jawab memeriksa hasil AI. Tren berubah; konsep di balik teknologi lebih penting.',
   },
   {
-    id: '16', section: 'part3', type: 'demo', title: 'AI is Changing Software Development', flags: ['demo'],
-    subtitle: 'AI Coding Agent · ±3 menit',
-    promptKey: 'dashboard',
-    steps: [
-      'Berikan instruksi dalam bahasa manusia', 'AI membaca konteks project', 'AI membuat atau memodifikasi kode',
-      'Developer menjalankan dan menguji hasil', 'Tampilkan hasil aplikasi di browser',
+    id: 'ct1', section: 'part3', type: 'cards', compact: true, cols: 3, title: 'Choosing the Right Technology',
+    subtitle: 'One technology. Different business needs. Contoh pilihan stack (ilustrasi, bukan standar wajib).',
+    cards: [
+      { tag: 'UMKM', title: 'Simple & Cost Efficient', items: ['Frontend: HTML, Bootstrap, React', 'Backend: PHP, Laravel, Node.js', 'Database: MySQL, PostgreSQL', 'CMS: WordPress', 'Hosting: Shared Hosting, VPS', 'Automation: n8n', 'AI: AI API'] },
+      { tag: 'STARTUP', title: 'Fast & Scalable', items: ['Frontend: React, Next.js', 'Language: TypeScript, Python', 'Backend: Node.js, NestJS, Go', 'Database: PostgreSQL', 'Cache: Redis', 'Infra: Docker, Cloud, PaaS', 'AI: LLM API, RAG, AI Agents', 'Automation: n8n, CI/CD'] },
+      { tag: 'ENTERPRISE', title: 'Reliable & Secure', items: ['Frontend: React, Angular, Next.js', 'Language: Java, C#, Go, Rust, Python', 'Backend: Spring Boot, .NET, Go', 'Database: PostgreSQL, Oracle, SQL Server', 'Messaging: Kafka, RabbitMQ', 'Infra: Kubernetes, AWS, Azure, GCP', 'DevOps: Terraform, CI/CD', 'Security: IAM, Zero Trust, SIEM', 'AI: Private AI, RAG, AI Governance'] },
     ],
-    resultHint: 'Tampilkan dashboard hasil di browser (siapkan video cadangan)',
-    resultImg: dash,
-    message: 'AI membantu menulis kode, tetapi **developer tetap bertanggung jawab** atas pemahaman sistem, keamanan, testing, dan kualitas hasil.',
-    notes: 'Gunakan project yang sudah disiapkan. Jangan melakukan setup dari nol ketika presentasi berlangsung. Siapkan screenshot atau video cadangan.',
+    message: '**Technology follows business needs.** UMKM tidak butuh teknologi paling kompleks; startup tidak perlu arsitektur rumit sebelum kebutuhannya muncul.',
+    notes: 'Gunakan contoh dekat audiens: toko kecil, startup aplikasi pemesanan, sistem perbankan. Jangan menggambarkan microservices atau Kubernetes sebagai kewajiban bagi startup maupun enterprise. Transisi dari slide sebelumnya: apakah semua perusahaan harus menggunakan teknologi yang sama? Tentu tidak.',
+  },
+  {
+    id: 'ct2', section: 'part3', type: 'cards', compact: true, cols: 3, title: 'Choosing the Right Technology: Kebutuhan & Perbandingan',
+    subtitle: 'UMKM — SIMPLE · STARTUP — SCALABLE · ENTERPRISE — RELIABLE',
+    cards: [
+      { tag: 'UMKM', title: 'Simple', items: ['Prioritas: biaya & kemudahan', 'Tim: kecil / terbatas', 'Arsitektur awal: sederhana', 'Infrastruktur: shared hosting / VPS', 'Tantangan: efisiensi', 'Contoh: company profile, e-commerce sederhana, POS, inventory'] },
+      { tag: 'STARTUP', title: 'Scalable', items: ['Prioritas: kecepatan & pertumbuhan', 'Tim: bertumbuh', 'Arsitektur awal: modular dan berkembang', 'Infrastruktur: cloud / PaaS', 'Tantangan: product-market fit & scale', 'Contoh: SaaS, fintech, marketplace, edutech, AI apps'] },
+      { tag: 'ENTERPRISE', title: 'Reliable', items: ['Prioritas: reliability & governance', 'Tim: multi-team / spesialis', 'Arsitektur awal: terintegrasi dan terkelola', 'Infrastruktur: cloud / hybrid', 'Tantangan: security, integration & compliance', 'Contoh: banking, ERP, supply chain'] },
+    ],
+    message: 'Ukuran perusahaan bukan aturan mutlak. UMKM bisa memakai Go, startup bisa memakai Laravel, enterprise tetap bisa memakai PHP. **Yang menentukan: masalah, sistem, tim, biaya, dan rencana pertumbuhan.**',
+    notes: 'UMKM bukan berarti selalu sederhana, enterprise bukan berarti harus selalu memakai teknologi paling baru. Arsitektur dapat berkembang seiring kebutuhan. Transisi: setiap skala bisnis punya kebutuhan berbeda, bahkan untuk aplikasi yang sama bahasanya bisa berbeda. Sekarang fokus ke bahasa pemrograman.',
+  },
+  {
+    id: 'pl1', section: 'part3', type: 'cards', compact: true, cols: 4, title: 'Technologies on the Rise',
+    subtitle: 'Different strengths. Different use cases. Kurasi contoh, bukan ranking resmi.',
+    cards: [
+      { tag: 'LANGUAGE', title: 'TypeScript', items: ['Static typing di atas JavaScript', 'Menjaga konsistensi codebase', 'Cocok untuk aplikasi & tim besar', 'Frontend, backend API, full-stack'] },
+      { tag: 'AI', title: 'Python', items: ['Sintaks mudah dibaca', 'Ekosistem kuat untuk data science & ML', 'Banyak dipakai di AI & automation', 'AI/ML, data processing, API'] },
+      { tag: 'FRONTEND', title: 'React · Next.js · Svelte', items: ['React: library untuk user interface', 'Next.js: framework berbasis React', 'Svelte: reactive web development', 'Web app dan website modern'] },
+      { tag: 'BACKEND', title: 'Go · Rust', items: ['Go: sederhana, concurrency kuat, cloud & microservices', 'Rust: performa tinggi & memory safety', 'API services dan infrastructure tools', 'Systems programming'] },
+    ],
+    message: '**Programming languages are tools, not the destination.** Go dan Rust menarik, tetapi bukan pengganti universal dan bukan keharusan bagi semua developer.',
+    notes: 'Jangan membuat perbandingan seolah ada satu bahasa paling unggul. Go bukan otomatis lebih baik daripada Node.js, Java, atau PHP. Rust punya kurva belajar lebih menantang dan tidak semua aplikasi web/bisnis membutuhkannya. Aplikasi e-commerce dapat dibangun dengan beberapa kombinasi stack berbeda. Jembatan ke materi AI Coding Agent: proses membangun software sendiri sedang berubah karena AI.',
   },
   {
     id: '16b', section: 'part3', type: 'cards', compact: true, cols: 3, title: 'The Future of Software Engineering: From Coding to System Design',
@@ -252,22 +280,7 @@ export const slides: Slide[] = [
     message: 'Junior developer **tetap dibutuhkan**, tetapi harus memiliki fundamental yang kuat dan mampu menggunakan AI secara kritis.',
     notes: 'Jangan menyimpulkan junior developer tidak dibutuhkan. Tekankan bahwa junior tetap dibutuhkan, tetapi harus memiliki fundamental yang kuat dan mampu menggunakan AI secara kritis.',
   },
-  {
-    id: '17', section: 'part3', type: 'flow', compact: true, cols: 4, title: 'Automation: Let Technology Do the Repetitive Work', flags: ['demo'],
-    subtitle: 'Contoh TEFA: dari formulir pesanan produk sampai notifikasi ke petugas.',
-    flow: [
-      { label: 'Form Submission' }, { label: 'Receive Data' }, { label: 'AI Processing' },
-      { label: 'Generate Report' }, { label: 'Send Notification' },
-    ],
-    cards: [
-      { title: 'Trigger', desc: 'Formulir pesanan produk masuk.' },
-      { title: 'Process', desc: 'n8n menerima data dan AI membantu meringkas atau mengolah informasi.', logo: n8n },
-      { title: 'Output', desc: 'Laporan otomatis dan notifikasi kepada petugas.' },
-      { title: 'Human Review', desc: 'Petugas memeriksa hasil sebelum tindakan penting dilakukan.' },
-    ],
-    message: 'Automation mengurangi pekerjaan berulang. **AI menambah kemampuan memahami dan memproses informasi.**',
-    notes: 'Demo n8n ±3 menit. Tunjukkan workflow yang sudah berjalan.',
-  },  {
+{
     id: '17a', section: 'part4', type: 'divider', title: "WHAT'S NEXT?", label: 'PART 4',
     notes: 'Transisi ke Part 4.',
   },
@@ -331,7 +344,7 @@ export const slides: Slide[] = [
     notes: 'Hindari kesan teknologi menggantikan guru.',
   },
   {
-    id: '20', section: 'part4', type: 'cards', title: 'Skills That Matter in the Future', flags: ['interactive'], cols: 4, compact: true,
+    id: '20', section: 'part4', type: 'cards', title: 'Skills That Matter in the Future', cols: 4, compact: true,
     cards: [
       { tag: 'HUMAN', title: 'Critical Thinking' }, { tag: 'HUMAN', title: 'Problem Solving' },
       { tag: 'HUMAN', title: 'Creativity' }, { tag: 'HUMAN', title: 'Communication' },
@@ -340,9 +353,8 @@ export const slides: Slide[] = [
       { tag: 'TECH', title: 'Programming & Technical Skills' }, { tag: 'TECH', title: 'Data Literacy' },
       { tag: 'TECH', title: 'Cybersecurity Awareness' },
     ],
-    ask: 'Skill apa yang paling penting dimiliki siswa SMK ketika lulus nanti?',
     message: 'Menguasai satu software saja tidak cukup. Seseorang harus mampu **memahami masalah, memilih solusi, mengevaluasi hasil, dan terus beradaptasi**.',
-    notes: 'Minta 2–3 audiens menjawab. Hubungkan jawaban mereka dengan kebutuhan industri dan pentingnya fundamental.',
+    notes: 'Hubungkan skill ini dengan kebutuhan industri dan pentingnya fundamental.',
   },
   {
     id: '21', section: 'part4', type: 'quote', title: 'Human + AI: The New Collaboration',
@@ -356,17 +368,16 @@ export const slides: Slide[] = [
     notes: 'Rangkuman benang merah sesi.',
   },
   {
-    id: '22', section: 'closing', type: 'closing', title: 'The Future Starts With Us', flags: ['interactive'],
+    id: '22', section: 'closing', type: 'closing', title: 'The Future Starts With Us',
     headline: "DON'T JUST FOLLOW TECHNOLOGY.|LEARN TO ADAPT. LEARN TO CREATE.",
     points: [
       'Guru: gunakan teknologi untuk meningkatkan kualitas pembelajaran.',
       'Tenaga kependidikan: gunakan teknologi untuk meningkatkan efisiensi dan kualitas layanan.',
       'Siswa: jadikan teknologi sebagai bekal untuk memahami dan menghadapi kebutuhan industri.',
     ],
-    ask: 'Setelah sesi ini, satu hal apa yang ingin Bapak/Ibu coba menggunakan AI atau teknologi?',
     statement: 'Jangan hanya mengajarkan apa yang dibutuhkan industri hari ini. Mari kita persiapkan siswa agar mampu menghadapi industri masa depan.',
     closingLine: 'Thank You! Teaching Factory · SMK Negeri 2 Pekanbaru',
     finale: 'We are not just witnessing the future. We are building it, one technology at a time.',
-    notes: 'Minta 2–3 audiens menjawab. Bacakan closing statement, lalu tutup dengan kalimat penutup.',
+    notes: 'Bacakan closing statement, lalu tutup dengan kalimat penutup.',
   },
 ];

@@ -306,8 +306,8 @@
 .reveal section[data-id="15"] .slide-frame { gap: 18px; }
 .reveal section[data-id="15"] .slide-title.sm { font-size: 56px; }
 .reveal section[data-id="15"] .subtitle { font-size: 26px; margin-top: 6px; }
-.reveal section[data-id="15"] .stack.compact { gap: 6px; }
-.reveal section[data-id="15"] .stack.compact .stack-row { padding: 3px 22px; }
+.reveal section[data-id="15"] .stack.compact, .reveal section[data-id="pl3"] .stack.compact { gap: 6px; }
+.reveal section[data-id="15"] .stack.compact .stack-row, .reveal section[data-id="pl3"] .stack.compact .stack-row { padding: 3px 22px; }
 .reveal section[data-id="15"] .note-row .note-box { padding: 8px 18px; font-size: 20px; }
 .reveal section[data-id="15"] .message { font-size: 26px; padding: 12px 24px; }
 .reveal section[data-id="16b"] .slide-frame { gap: 18px; }
@@ -317,3 +317,12 @@
 .reveal section[data-id="16b"] .message { font-size: 26px; padding: 12px 24px; }
 .cards.compact .card:not(:has(.card-list)) { justify-content: center; }
 .cards.compact .card:not(:has(.card-list)) h3 { margin-bottom: 2px; }
+
+
+.ex-icons { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack-row .ex:has(.ex-icons) { flex-direction: column; align-items: flex-start; gap: 6px; }
+.reveal section[data-id="15"] .stack.compact .stack-row { grid-template-columns: 230px 1.5fr 0.9fr; padding: 3px 18px; }
+.reveal section[data-id="15"] .stack.compact .ex { font-size: 19px; }
+.reveal section[data-id="15"] .stack.compact .fn { font-size: 19px; }
+.reveal section[data-id="15"] .stack.compact .cat { font-size: 22px; }
+.reveal section[data-id="15"] .stack.compact .ex-icon { width: 24px; height: 24px; padding: 2px; }

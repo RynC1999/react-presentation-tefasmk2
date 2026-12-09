@@ -67,7 +67,7 @@ function Body({ s }: { s: Slide }): ReactNode {
         </>
       );
     case 'cards':
-      return <><Title s={s} sm /><CardGrid cards={s.cards!} cols={s.cols} boxed={s.logoBox} compact={s.compact} still={s.still} />{s.flow && <FlowDiagram steps={s.flow} compact />}{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}<Ask s={s} /><Message s={s} /></>;
+      return <><Title s={s} sm /><CardGrid cards={s.cards!} cols={s.cols} boxed={s.logoBox} compact={s.compact} still={s.still} group={s.cardGroup} />{s.flow && <FlowDiagram steps={s.flow} compact group={s.flowGroup} />}{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}<Ask s={s} /><Message s={s} /></>;
     case 'comparison':
       return (
         <>
@@ -81,7 +81,7 @@ function Body({ s }: { s: Slide }): ReactNode {
         <>
           <Title s={s} sm />
           <FlowDiagram steps={s.flow!} />
-          <div className="body"><CardGrid cards={s.points!.map((p) => ({ title: p }))} cols={3} compact />{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}</div>
+          <div className="body"><CardGrid cards={s.points!.map((p) => ({ title: p }))} cols={3} compact group />{s.example && <div className="note-box fragment"><b>{s.exampleLabel ?? 'Contoh'}</b>{s.example}</div>}</div>
           <Message s={s} />
         </>
       );
@@ -90,9 +90,9 @@ function Body({ s }: { s: Slide }): ReactNode {
         <>
           <Title s={s} sm />
           <div className={'body' + (s.compact ? ' compact' : '')}>
-            <FlowDiagram steps={s.flow!} compact={s.compact} />
-            {s.cards && <CardGrid cards={s.cards} cols={s.cols ?? 3} compact={s.compact} />}
-            {s.boxes && <NoteBoxes boxes={s.boxes} />}
+            <FlowDiagram steps={s.flow!} compact={s.compact} group={s.flowGroup} />
+            {s.cards && <CardGrid cards={s.cards} cols={s.cols ?? 3} compact={s.compact} group={s.cardGroup} />}
+            {s.boxes && <NoteBoxes boxes={s.boxes} group={s.boxGroup} />}
           </div>
           <Message s={s} />
         </>
